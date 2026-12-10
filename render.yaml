@@ -1,0 +1,25 @@
+# Render Blueprint: one web service + one managed PostgreSQL.
+# Free instances sleep after inactivity; use an always-on plan for the 48 h grading window.
+services:
+  - type: web
+    name: night-watch
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: night-watch-db
+          property: connectionString
+      - key: DB_SSL
+        value: "false"   # internal connection string inside Render's network
+databases:
+  - name: night-watch-db
+    plan: basic-256mb
+    region: singapore
+    postgresMajorVersion: "16"
