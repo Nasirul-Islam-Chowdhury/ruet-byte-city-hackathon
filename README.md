@@ -142,7 +142,7 @@ Every delivery becomes a row keyed `(session_id, seq)`. A per-session pump (Post
 Deployment has **not** been performed from here. Verify it yourself.
 
 ### Deployment on Vercel (alternative)
-`api/index.js` + `vercel.json` run the same Express app as a serverless function (region `sin1`). This is safe because ordering, locks and all state live in PostgreSQL.
+`api/index.js` + `vercel.json` run the same Express app as a serverless function (region `iad1`, next to the Neon database in us-east-1). This is safe because ordering, locks and all state live in PostgreSQL.
 1. vercel.com → **Add New → Project** → import this GitHub repo → **Deploy** (no build settings needed).
 2. Project → **Storage → Create Database → Neon (Postgres)** → connect it to the project. This sets `DATABASE_URL` / `POSTGRES_URL`.
 3. **Deployments → Redeploy**, so the function picks up the variable.

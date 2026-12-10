@@ -4,5 +4,5 @@
   "functions": {
     "api/index.js": { "maxDuration": 30, "includeFiles": "database/schema.sql" }
   },
-  "regions": ["sin1"]
+  "regions": ["iad1"]
 }
