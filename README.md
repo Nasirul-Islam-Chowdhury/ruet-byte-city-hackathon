@@ -141,6 +141,14 @@ Every delivery becomes a row keyed `(session_id, seq)`. A per-session pump (Post
 **Do not use the free web plan for grading**: it sleeps after 15 minutes idle and the cold start can exceed the 8 s limit. Use Starter (always on) or higher. The free Postgres plan also expires; `basic-256mb` is used.
 Deployment has **not** been performed from here. Verify it yourself.
 
+### Deployment on Vercel (alternative)
+`api/index.js` + `vercel.json` run the same Express app as a serverless function (region `sin1`). This is safe because ordering, locks and all state live in PostgreSQL.
+1. vercel.com → **Add New → Project** → import this GitHub repo → **Deploy** (no build settings needed).
+2. Project → **Storage → Create Database → Neon (Postgres)** → connect it to the project. This sets `DATABASE_URL` / `POSTGRES_URL`.
+3. **Deployments → Redeploy**, so the function picks up the variable.
+4. Check `https://<project>.vercel.app/health`, then run `node scripts/run-night0.js fixtures/Night_Watch_Night_0.json https://<project>.vercel.app`.
+The tables are created automatically on the first request. Cold starts add about 1–2 s to the first request after idle time.
+
 ## 20. Logging and privacy
 Pino JSON logs. Payloads are never logged; errors log session, seq and message only. No secrets in the repo; `.env` is git-ignored; all SQL is parameterised.
 
